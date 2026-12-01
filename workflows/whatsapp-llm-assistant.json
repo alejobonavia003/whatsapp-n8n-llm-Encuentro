@@ -765,7 +765,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: $json.to, type: 'text', text: { preview_url: false, body: $json.reply } }) }}",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: ($env.WA_TEST_RECIPIENT && $json.to === '549' + $env.WA_TEST_RECIPIENT.slice(2) ? $env.WA_TEST_RECIPIENT : $json.to), type: 'text', text: { preview_url: false, body: $json.reply } }) }}",
         "options": {
           "timeout": 20000
         }
