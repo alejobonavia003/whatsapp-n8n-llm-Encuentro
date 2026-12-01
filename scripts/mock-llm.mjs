@@ -24,7 +24,9 @@ const API_KEY = process.env.MOCK_LLM_API_KEY || '';
 const DELAY_MS = Number(process.env.MOCK_LLM_DELAY_MS || 0);
 const HANDOFF = /\b(person|human|someone|somebody|persona|humano|alguien|pessoa|algu[eé]m)\b/i;
 
+const RECORD_REQUESTS = process.env.MOCK_LLM_RECORD_REQUESTS !== 'false';
 const requests = [];
+let completionCount = 0;
 
 function send(res, status, body) {
   const data = JSON.stringify(body);
@@ -59,7 +61,7 @@ const server = http.createServer(async (req, res) => {
   const path = url.pathname.replace(/\/+$/, '');
 
   if (req.method === 'GET' && path === '/health') return send(res, 200, { ok: true });
-  if (path === '/__requests') {
+  if (path === '/__requests' && RECORD_REQUESTS) {
     if (req.method === 'DELETE') requests.length = 0;
     return send(res, 200, requests);
   }
@@ -71,7 +73,9 @@ const server = http.createServer(async (req, res) => {
     } catch {
       return send(res, 400, { error: { message: 'Invalid JSON body', type: 'invalid_request_error' } });
     }
-    requests.push({ at: new Date().toISOString(), authorization: req.headers.authorization || null, body });
+    if (RECORD_REQUESTS) {
+      requests.push({ at: new Date().toISOString(), authorization: req.headers.authorization || null, body });
+    }
 
     if (API_KEY && req.headers.authorization !== `Bearer ${API_KEY}`) {
       return send(res, 401, { error: { message: 'Incorrect API key provided', type: 'invalid_request_error' } });
@@ -86,10 +90,11 @@ const server = http.createServer(async (req, res) => {
 
     if (DELAY_MS > 0) await new Promise((r) => setTimeout(r, DELAY_MS));
     const content = answerFor(body.messages);
+    completionCount += 1;
     const promptTokens = JSON.stringify(body.messages).length >> 2;
     const completionTokens = content.length >> 2;
     return send(res, 200, {
-      id: `chatcmpl-mock-${requests.length}`,
+      id: `chatcmpl-mock-${completionCount}`,
       object: 'chat.completion',
       created: Math.floor(Date.now() / 1000),
       model: body.model,

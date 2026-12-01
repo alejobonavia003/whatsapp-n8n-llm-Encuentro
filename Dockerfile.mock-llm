@@ -1,0 +1,5 @@
+FROM node:24-alpine
+WORKDIR /app
+COPY scripts/mock-llm.mjs .
+USER node
+CMD ["node", "mock-llm.mjs"]

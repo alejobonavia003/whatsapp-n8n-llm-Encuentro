@@ -79,6 +79,43 @@ flowchart TD
 
 More detail in [docs/architecture.md](docs/architecture.md).
 
+
+## Deploy on Coolify with the mock model
+
+Create a separate **Docker Compose** resource for this repository. Set its Compose
+file to `/compose.coolify.yml` and route the HTTPS domain to the `n8n` service on port
+5678. The mock service stays on the Compose network and does not retain prompts.
+Set these runtime variables in Coolify:
+
+- `N8N_HOST` to the public n8n hostname, without a scheme or path.
+- `N8N_ENCRYPTION_KEY`, `WA_ACCESS_TOKEN`, `WA_APP_SECRET`,
+  `WA_VERIFY_TOKEN`, and `WA_PHONE_NUMBER_ID` using the deployment credentials.
+- `WA_TEST_RECIPIENT` if using the Meta test number. Leave `WA_DRY_RUN` at its
+  default `true` until the webhook and test number are ready.
+
+After the first deployment, create the n8n owner account and run these commands
+in the Coolify terminal for the `n8n` service:
+
+```sh
+n8n import:workflow --separate --input=/workflows
+n8n publish:workflow --id=waLlmAssistErrH1
+n8n publish:workflow --id=waLlmAssistMain1
+```
+
+Restart the n8n service so it loads the published workflows. Verify the callback
+at the new domain using the production webhook path shown in the workflow.
+When the Meta test number is ready, set `WA_DRY_RUN=false` and redeploy to test a
+real WhatsApp send with the mock response. The callback change in Meta moves
+incoming traffic to the server.
+
+Coolify can redeploy when a webhook arrives for the configured branch. The
+initial import and publish commands are also needed to apply later workflow
+changes from a new image to an existing n8n volume.
+
+For OpenRouter, set `LLM_BASE_URL=https://openrouter.ai/api/v1`,
+`LLM_API_KEY` to the provider key and `LLM_MODEL` to the chosen model in Coolify.
+The mock is the default until these variables are set.
+
 ## Quick start
 
 Requirements: Docker with Compose, Node 22+ and openssl. No WhatsApp number and no LLM key are needed for this first run: the workflow talks to the two local mocks.

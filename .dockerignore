@@ -1,0 +1,7 @@
+**
+!workflows/
+!workflows/*.json
+!scripts/
+!scripts/mock-llm.mjs
+!Dockerfile.n8n
+!Dockerfile.mock-llm
