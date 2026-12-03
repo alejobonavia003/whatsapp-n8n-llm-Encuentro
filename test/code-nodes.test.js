@@ -188,7 +188,7 @@ test('Business Knowledge Base and System Prompt are ordinary Set nodes with the 
   const sp = wf.nodes.find((n) => n.name === 'System Prompt');
   assert.equal(kb.type, 'n8n-nodes-base.set');
   assert.equal(sp.type, 'n8n-nodes-base.set');
-  assert.match(kb.parameters.assignments.assignments[0].value, /FICTIONAL/);
+  assert.match(kb.parameters.assignments.assignments[0].value, /Río Cuarto, Córdoba/);
   assert.match(sp.parameters.assignments.assignments[0].value, /\[\[HANDOFF\]\]/);
   assert.equal(kb.parameters.includeOtherFields, true);
 });
