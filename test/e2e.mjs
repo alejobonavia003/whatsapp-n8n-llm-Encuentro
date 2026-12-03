@@ -301,7 +301,7 @@ await step('text message: LLM answer is sent through the Cloud API', async () =>
   assert.equal(req.authorization, `Bearer ${LLM_KEY}`);
   assert.equal(req.body.model, 'mock-model');
   assert.equal(req.body.messages[0].role, 'system');
-  assert.match(req.body.messages[0].content, /Sunrise Bakery/);
+  assert.match(req.body.messages[0].content, /Encuentro Multiespacio/);
   assert.equal(req.body.messages.length, 2);
 });
 

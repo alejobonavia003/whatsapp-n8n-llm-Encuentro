@@ -9,7 +9,7 @@ Answer WhatsApp Business messages with an LLM using n8n: an importable workflow 
 
 ![The main workflow in the n8n 2.44.6 editor](docs/workflow.png)
 
-The example business is a fictional bakery (*Sunrise Bakery*). Replace the text of one node with your own business and you have a working first version.
+This fork configures the Business Knowledge Base and System Prompt nodes for Encuentro Multiespacio in Río Cuarto, Córdoba.
 
 > See also: a complete assistant built as a live demo (fictional data): <https://chatbot.marcelo.ar>
 

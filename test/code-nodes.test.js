@@ -336,7 +336,7 @@ test('end to end on fixtures: text message -> normalized -> not handoff -> messa
   const sp = wf.nodes.find((n) => n.name === 'System Prompt').parameters.assignments.assignments[0].value;
   const [built] = await runCode(wf, 'Build LLM Messages', [{ ...kw[0], knowledge: kb, systemPrompt: sp }], { env: ENV, staticData });
   assert.equal(built.messages.length, 2);
-  assert.match(built.messages[0].content, /Sunrise Bakery/);
+  assert.match(built.messages[0].content, /Encuentro Multiespacio/);
   assert.equal(built.messages[1].content, kw[0].text);
 });
 
